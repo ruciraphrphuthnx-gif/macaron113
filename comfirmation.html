@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ยืนยันการจอง</title>
+    <style>
+        /* สไตล์เพื่อให้คล้ายกับในรูป */
+        body { font-family: sans-serif; padding: 20px; }
+        .confirmation-box { border: 1px solid #ccc; padding: 20px; max-width: 600px; margin: auto; }
+        .detail { margin-bottom: 10px; }
+        .detail span { font-weight: bold; }
+        #confirmButton { background-color: #d63384; color: white; padding: 10px 15px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <button id="confirmButton">ยืนยันการจอง</button>
+
+    <div class="confirmation-box">
+        <h2>ยืนยันการจอง</h2>
+        
+        <div class="detail">ชื่อ: <span id="displayCustomerName"></span></div>
+        <div class="detail">วันที่/เวลา: <span>25/11/2568 (ดึงมาจาก URL)</span></div>
+        <div class="detail">ผู้ร่วม: <span>1 คน</span></div>
+        <div class="form-row">
+            <label>เลขโต๊ะ</label>
+            <input type="number" id="table-number" min="1" max="30" readonly />
+
+        <p style="color: gray; margin-top: 20px;">ระบบได้บันทึกการจอง (ยังไม่ส่งจริงไป server)</p>
+    </div>
+
+    <script>
+        // ฟังก์ชัน JavaScript สำหรับดึงค่าจาก URL
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // 1. ดึงชื่อลูกค้าจากพารามิเตอร์ 'name' ใน URL
+        const customerName = getQueryParam('name');
+        
+        // 2. นำชื่อที่ได้ไปใส่ในตำแหน่งที่ต้องการแสดงผล
+        const nameElement = document.getElementById('displayCustomerName');
+        if (customerName) {
+            // หากมีชื่อ ให้แสดงชื่อนั้น
+            nameElement.textContent = decodeURIComponent(customerName);
+        } else {
+            // หากไม่พบชื่อ (กรณีเข้าหน้านี้โดยตรง)
+            nameElement.textContent = 'ไม่พบชื่อลูกค้า';
+        }
+
+        // สามารถดึงพารามิเตอร์อื่นๆ มาแสดงได้เช่นกัน
+        // const bookingDate = getQueryParam('date');
+        // const paxCount = getQueryParam('pax');
+        // ...
+    </script>
+</body>
+</html>
